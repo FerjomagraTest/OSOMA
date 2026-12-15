@@ -1,7 +1,7 @@
 const controller = {}
 
 controller.baseRoute = (req,res) => {
-    res.render('views/spanish/Principal',{
+    res.render('views/spanish/principal',{
         message : req.flash('messagesend'),
         messageReset : req.flash('resetMessage')
     })
