@@ -8044,6 +8044,36 @@ div.margin_content div.info_product .top_info{
   border-bottom: 1px solid #e6e6e6;
   align-items: center;
 }
+
+.environmentUsers div.margin_content_document{
+  width: 100%;
+  border-color: #000000;
+}
+
+.environmentUsers div.margin_content_document div.info_product{
+  text-align: left;
+  padding: 10px;
+}
+
+.environmentUsers div.margin_content_document div.info_product .top_info{
+  text-align: left;
+  padding: 15px;
+  background-color: #ddd;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+}
+
+.environmentUsers div.margin_content_document div.info_product .top_info .bottom_info{
+  background-color: white;
+  text-align: left;
+  padding-top: 10px;
+}
+
+.environmentUsers div.margin_content_document div.info_product .top_info .bottom_info h3.nombre{
+  font-size: 20px;
+  color: #333333;
+}
+
 .environmentUsers div.margin_content_document div.info_product .top_info div.contenido_img{
   width: 100%;
   max-width: 30%;
@@ -8058,65 +8088,13 @@ div.margin_content div.info_product .top_info{
   background-position:50% 50%;
   border-radius: 4px;
 }
-.environmentUsers div.margin_content_document div.info_product .top_info div.contenido_text{
-  width: 100%;
-  max-width: 70%;
-}
 
-.environmentUsers div.margin_content_document div.info_product .top_info div.contenido_text h3.prods{
-  margin:0 0 0px;
-  padding:0 0 0px;
-  letter-spacing: 0.03rem;
-  font-weight: bold;
-  padding:8px;
-  font-size:13px;
-  border-radius:5px;
-  width: 250px;
-  text-align:center;
-  margin-bottom: 20px;
-}
-.environmentUsers div.margin_content_document div.info_product .top_info div.contenido_text h3.iam_prohibido{
-  color:#ff0000;
-  background:rgba(255, 77, 77, 0.1);
-}
-.environmentUsers div.margin_content_document div.info_product .top_info div.contenido_text h3.iam_restringido{
-  color:#ff5500;
-  background:rgba(255, 166, 77, 0.1);
-}
-.environmentUsers div.margin_content_document div.info_product .top_info div.contenido_text h3.iam_sinrest{
-  color:#00cc7a;
-  background:rgba(113,213,172,0.1);
-}
-
-
-.environmentUsers div.margin_content_document div.info_product .top_info h3.nombre{
-  margin:0 0 0px;
-  padding:0 0 0px;
-  font-size: 23px;
-  letter-spacing: 0.5px;
-  font-weight: 400;
-  color: #737373;
-}
-.environmentUsers div.margin_content_document div.info_product .top_info h3.partida{
-  font-weight: bold;
-  color:#004de6;
-  background:rgba(153, 187, 255,0.1);
-  letter-spacing: 0.03rem;
-  margin:0 0 0px;
-  padding:0 0 0px;
-  padding:8px;
-  font-size:13px;
-  border-radius:5px;
-  width: 250px;
-  text-align:center;
-  margin-top: 20px;
-}
-.environmentUsers div.margin_content_document div.info_product .top_info div.documents-container{
+.environmentUsers div.margin_content_document div.info_product div.bottom_info div.documents-container{
   display: flex;
   margin-top: 20px;
 }
-.environmentUsers div.margin_content_document div.info_product .top_info div.documents-container .img_document img{
-  width: 100px;
+.environmentUsers div.margin_content_document div.info_product div.bottom_info div.documents-container .img_document img{
+  width: 20%;
 }
 
 .environmentUsers div.margin_content_document div.info_product .top_info div.contenido_text div.contacts{
