@@ -8,7 +8,7 @@ header
           div.logo
             div.logotathis
               a(href='/Dintair')
-                img(src='/images/dintair/dintair_iso.png')
+                img(src='/images/icons/osoma_isotipo.png')
 
             div.alertsbtns
               p#notificationHeader
@@ -48,9 +48,9 @@ header
                 a(href='/Dintair/profile/user/edit') Editar perfil
 
             li
-              a(href='/Dintair/kindProduct')
-                img(src='/images/icons/alMayorProd.png')
-                | Mis productos
+              a(href='/Osoma/misregistros')
+                img(src='/images/icons/descriptionProd.png')
+                | Mis trámites
             
             li.logout
               a(href='/logout') Cerrar sesión
@@ -65,7 +65,7 @@ header
               div(style='100%;')
                 a(href='Dintair/imports/addProduct')
                   div.prods()
-                    img(src='/images/icons/alMayorProd.png')
+                    img(src='/images/icons/listBook.png')
                     h3 Tramite y Gestiones
 
               if user.username == 'admin@magrashoetrees.com'
@@ -95,9 +95,9 @@ header
                   p= user.username
 
         li.first_sg
-          a.terms(href='/Dintair/kindProduct') 
-            img(src='/images/icons/alMayorProd.png')
-            |Mis Productos
+          a.terms(href='/Osoma/misregistros') 
+            img(src='/images/icons/descriptionProd.png')
+            |Mis trámites
 
         li
           a.terms(href='/Dintair/privacyPolice', target='_blank') 
@@ -120,7 +120,7 @@ header
   div.headerResp
     div.logoResp#forHeader
       a(href='/Dintair')
-        img.respLogo(src='/images/dintair/dintair_iso.png')
+        img.respLogo(src='/images/icons/osoma_isotipo.png')
     div.menu-toggle#forHeader
       i(class="fas fa-bars")
 
@@ -154,20 +154,10 @@ header
 
               div.content_tocreate
                 div(style='100%;')
-                  a(href='/Dintair/recommendations/board')
+                  a(href='Dintair/imports/addProduct')
                     div.prods()
-                      img(src='/images/users/icons/post_icon.png')
-                      h3 Publicación
-
-                  a(href='/Dintair/products/add/Product')
-                    div.prods()
-                      img(src='/images/icons/alMayorProd.png')
-                      h3 Nuevo producto
-
-                  a(href='/Dintair/services/add/Service')
-                    div.prods()
-                      img(src='/images/users/icons/truck_icon.png')
-                      h3 Nuevo Servicio
+                      img(src='/images/icons/listBook.png')
+                      h3 Tramite y Gestiones 
                   if user.username == 'aeropost.lim@aeropost.com'
                     a(href='/Dintair/imports/addProduct')
                       div.servs()

@@ -132,7 +132,7 @@ header a .logodintair{
   float: left;
 }
 header a .logodintair img{
-  width: 180px;
+  width: 90px;
 }
 header .HomePage{
   float: right;
@@ -3633,7 +3633,7 @@ div.background_product_color div.margin_content div.info_product .font p.text_fo
     text-align: center;
   }
   header a .logodintair img{
-    width: 170px;
+    width: 90px;
   }
   header .HomePage.active{
     left:0;
