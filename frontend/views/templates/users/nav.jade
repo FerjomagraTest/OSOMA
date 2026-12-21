@@ -7,7 +7,7 @@ header
 
           div.logo
             div.logotathis
-              a(href='/Dintair')
+              a(href='/Osoma')
                 img(src='/images/icons/osoma_isotipo.png')
 
             div.alertsbtns
@@ -23,7 +23,7 @@ header
               option(value="product") Productos
               option(value="business") Empresas
 
-            input(type='text',name='txtSearchHeader', id='txtSearchHeader', data-source="/Dintair/search-header", autocomplete="off", placeholder='Busca Productos')
+            input(type='text',name='txtSearchHeader', id='txtSearchHeader', data-source="/Osoma/search-header", autocomplete="off", placeholder='Busca Productos')
 
             img(src='/images/users/icons/scope.png')
 
@@ -39,13 +39,13 @@ header
             div.profilePic(style='background-image: url("#{user.imageProfile}")')
           ul.dropdown-menu(style="right:0;/*left:0*/;", id='notifications2')
             li
-              a.headerA(href='/Dintair/profile/user')
+              a.headerA(href='/Osoma/profile/user')
                 p.name Mi perfil
                 p= user.username
 
             div.editing
               li
-                a(href='/Dintair/profile/user/edit') Editar perfil
+                a(href='/Osoma/profile/user/edit') Editar perfil
 
             li
               a(href='/Osoma/misregistros')
@@ -63,7 +63,7 @@ header
 
             div#notifications
               div(style='100%;')
-                a(href='Dintair/imports/addProduct')
+                a(href='Osoma/imports/addProduct')
                   div.prods()
                     img(src='/images/icons/listBook.png')
                     h3 Tramite y Gestiones
@@ -75,7 +75,7 @@ header
                     h3 Usuarios OSOMA
 
               if user.username == 'aeropost.lim@aeropost.com'
-                  a(href='/Dintair/imports/addProduct')
+                  a(href='/Osoma/imports/addProduct')
                     div.servs()
                       img(src='/images/icons/importList.png')
                       h3 Producto restringido
@@ -84,7 +84,7 @@ header
     nav
       ul.resp
         li
-          a.profile(href='/Dintair/profile/user')
+          a.profile(href='/Osoma/profile/user')
             ul
               li
                 div.profile(style='background-image: url("#{user.imageProfile}")')
@@ -100,15 +100,15 @@ header
             |Mis trámites
 
         li
-          a.terms(href='/Dintair/privacyPolice', target='_blank') 
+          a.terms(href='/Osoma/privacyPolice', target='_blank') 
             img(src='/images/users/icons/escdo_d.png')
             | Política de privacidad
 
-          a.terms(href='/Dintair/termsOfUse', target='_blank') 
+          a.terms(href='/Osoma/termsOfUse', target='_blank') 
             img(src='/images/users/icons/lock_d.png')
             | Condiciones de uso
 
-          a.terms(href='/Dintair/contact/us')
+          a.terms(href='/Osoma/contact/us')
             img(src='/images/users/icons/contactus_d.png')
             | Contáctanos
           a.logout(href='/logout') Cerrar sesión
@@ -119,7 +119,7 @@ header
 
   div.headerResp
     div.logoResp#forHeader
-      a(href='/Dintair')
+      a(href='/Osoma')
         img.respLogo(src='/images/icons/osoma_isotipo.png')
     div.menu-toggle#forHeader
       i(class="fas fa-bars")
@@ -138,7 +138,7 @@ header
           select(name="selectSearch2", id="selectSearch2")
             option(value="product") Productos
             option(value="business") Empresas
-          input(type='text',name='txtSearchHeader_"', id='txtSearchHeader_2', data-source="/Dintair/search-header", autocomplete="off", placeholder='Busca Productos')
+          input(type='text',name='txtSearchHeader_"', id='txtSearchHeader_2', data-source="/Osoma/search-header", autocomplete="off", placeholder='Busca Productos')
           img(src='/images/users/icons/scope.png')
 
         div.block_search2
@@ -154,12 +154,12 @@ header
 
               div.content_tocreate
                 div(style='100%;')
-                  a(href='Dintair/imports/addProduct')
+                  a(href='Osoma/imports/addProduct')
                     div.prods()
                       img(src='/images/icons/listBook.png')
                       h3 Tramite y Gestiones 
                   if user.username == 'aeropost.lim@aeropost.com'
-                    a(href='/Dintair/imports/addProduct')
+                    a(href='/Osoma/imports/addProduct')
                       div.servs()
                         img(src='/images/users/icons/importList.png')
                         h3 Producto restringido
@@ -168,22 +168,22 @@ header
 footer
   .footerbar
     div.fo_bar
-      a(href='/Dintair', id='home')
+      a(href='/Osoma', id='home')
         img(src='/images/users/icons/world_footer.png', id='homeimg')
         p Explorar
 
     div.fo_bar
-      a(href='/Dintair/recommendations/board')
+      a(href='/Osoma/recommendations/board')
         img(src='/images/users/icons/compass_footer.png')
         p Encontrar
 
     div.fo_bar
-      a(href='/Dintair/kindProduct')
+      a(href='/Osoma/kindProduct')
         img(src='/images/users/icons/productos_footer.png', id='productos')
         p Productos
 
     div.fo_bar
-      a(href='/Dintair/profile/user')
+      a(href='/Osoma/profile/user')
         img(src='/images/users/icons/profile_footer.png', id='perfil')
         p Perfil
         

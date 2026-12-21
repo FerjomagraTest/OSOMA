@@ -36,7 +36,7 @@ block content
       div.btn_for_coverp
         
         div(id="id0cover" class="modal")
-          form.change_portada_form(class="modal-content animate", action="/Dintair/profile/user/#{user._id}/#{user.comp_name}?_method=put", method='post', enctype='multipart/form-data')
+          form.change_portada_form(class="modal-content animate", action="/Osoma/profile/user/#{user._id}/#{user.comp_name}?_method=put", method='post', enctype='multipart/form-data')
             div(class="imgcontainer", style="width: 100%;")
               span(onclick="document.getElementById('id0cover').style.display='none'" class="close" title="Close Modal") &times
 
@@ -76,7 +76,7 @@ block content
                     div(class="imgcontainer", style="width: 100%;")
                       span(onclick="document.getElementById('id0_profile').style.display='none'" class="close" title="Close Modal") &times
                   div.messages
-                    form(action='/Dintair/picture/#{user._id}?_method=PUT', method='POST', id='uploadForm', enctype='multipart/form-data')
+                    form(action='/Osoma/picture/#{user._id}?_method=PUT', method='POST', id='uploadForm', enctype='multipart/form-data')
                       div.image
                         
                         img(src='#{user.imageProfile}')
@@ -101,7 +101,7 @@ block content
                   if followers_count == 0
                   else
                     div.follow.flexible
-                      a(href='/Dintair/contacts/f&f')
+                      a(href='/Osoma/contacts/f&f')
                         h3.viewsqtn()= followers_count
                         h3.viewsqt Interesados
 
@@ -126,7 +126,7 @@ block content
                           div(class="imgcontainer", style="width: 100%;")
                             span(onclick="document.getElementById('id0_market').style.display='none'" class="close" title="Close Modal") &times
                           div.messages()
-                            form(action='/Dintair/picture/market/#{user._id}?_method=PUT', method='POST', id='uploadForm', enctype='multipart/form-data')
+                            form(action='/Osoma/picture/market/#{user._id}?_method=PUT', method='POST', id='uploadForm', enctype='multipart/form-data')
                               div(id='port_img')
                                 p.palabra(id='btnPhoto') Seleccionar imagen
                                 input(type='file', name='imageMarket', id='btn_market')
@@ -189,7 +189,7 @@ block content
                             a(href='')
                               button() Agrega los datos de la empresa
 
-                            p Puedes agregar imágenes como el logo y portada de la empresa ingresando a tu cuenta de Dintair y editando tu perfil empresarial desde allí.
+                            p Puedes agregar imágenes como el logo y portada de la empresa ingresando a tu cuenta de Osoma y editando tu perfil empresarial desde allí.
                         else
                           div.comp_data_table
                             div.firstPart.col-lg-6.col-md-6.col-sm-6
@@ -293,7 +293,7 @@ block content
                                   p= user.username
                               else
 
-                          a(href='/Dintair/profile/user/edit')
+                          a(href='/Osoma/profile/user/edit')
                             button() 
                               img.icon(src='/images/icons/iconsEditComp.png')
                               | Editar empresa
@@ -329,7 +329,7 @@ block content
                       //-             span(class="js-delete") X
                       //-             span(class="js-change" behavior="0") Editar dirección
 
-                      //-     input(type='button', name="btnSaved", value="Guardar cambios", data-url="/Dintair/update-map")
+                      //-     input(type='button', name="btnSaved", value="Guardar cambios", data-url="/Osoma/update-map")
 
                       //-   section#map
 
@@ -345,9 +345,9 @@ block content
                             div.boxeachpublication(data-id="#{publication._id}")
                               div.header
                                 div.imgandname
-                                  a(href='/Dintair/#{publication.creator.id}')
+                                  a(href='/Osoma/#{publication.creator.id}')
                                     div.profileimg(style='background-image: url("#{publication.creator.imageProfile}")')
-                                  a(href='/Dintair/#{publication.creator.id}')
+                                  a(href='/Osoma/#{publication.creator.id}')
                                     p= publication.creator.comp_name
                                   
 
@@ -426,7 +426,7 @@ block content
                       else
                         div.box_defect_pu
                           P No haz realizado ninguna publicación dirigida
-                          a(href='/Dintair/recommendations/board')
+                          a(href='/Osoma/recommendations/board')
                             button.click_action() Iniciar publicación dirigida
 
                 #menu2.tab-pane.fade
@@ -438,7 +438,7 @@ block content
                         for productos_user in myproducts
                           if productos_user.deleted == false
                             div.box_for_ps
-                              a(href='/Dintair/products/view/#{productos_user._id}')
+                              a(href='/Osoma/products/view/#{productos_user._id}')
                                 .list_other_prod
                                   if productos_user.imgProductos
                                     //img(src='#{productos_user.imgProductos}')
@@ -462,7 +462,7 @@ block content
                         for data_serv in myServices
                           if data_serv.deleted == false
                             div.box_for_ps
-                              a(href='/Dintair/services/view/#{data_serv._id}')
+                              a(href='/Osoma/services/view/#{data_serv._id}')
                                 .list_other_prod
                                   if data_serv.imageServicios
                                     //img(src='#{data_serv.imageServicios}')
@@ -476,9 +476,9 @@ block content
                       img(src='/images/users/default_images/defaultpicpordserv.png')
                       p No haz agregado productos o servicios
                       div.btn_addprodserv
-                        a(href='/Dintair/products/add/Product')
+                        a(href='/Osoma/products/add/Product')
                           button() Agregar producto
-                        a(href='/Dintair/services/add/Service')
+                        a(href='/Osoma/services/add/Service')
                           button() Agregar servicio
                         
                 //- #menu3.tab-pane.fade
@@ -548,7 +548,7 @@ block content
                 //-               else
 
                               
-                //-           a(href='/Dintair/profile/Ambassador/Edit/#{embajador_data._id}/#{embajador_data.nameAmb}')
+                //-           a(href='/Osoma/profile/Ambassador/Edit/#{embajador_data._id}/#{embajador_data.nameAmb}')
                             
                 //-             button() 
                 //-               img.icon(src='/images/icons/iconsEditUser.png')
@@ -572,7 +572,7 @@ block content
                 //-             p= user.username
                     
 
-                //-         a(href='/Dintair/profile/Ambassador')
+                //-         a(href='/Osoma/profile/Ambassador')
                 //-           button() 
                 //-             img.icon(src='/images/icons/iconsEditUser.png')
                 //-             | Editar Representante

@@ -4,7 +4,7 @@ block content
 
   section.environmentUsers
     div.content_profile
-      form(action='/Dintair/profile/user/#{user.id}?_method=put', method='POST', enctype='multipart/form-data', name='formu', id='uploadForm', onsubmit='return Validate()')
+      form(action='/Osoma/profile/user/#{user.id}?_method=put', method='POST', enctype='multipart/form-data', name='formu', id='uploadForm', onsubmit='return Validate()')
         div.boxProfile
 
           div.image
@@ -303,22 +303,22 @@ block content
 
       div.btns_more_updates
         div.box_btns_mail_pass
-          a(href='/Dintair/username/updating')
+          a(href='/Osoma/username/updating')
             button.btn_username_account(name='', id='btn_username') Establecer otro correo electrónico
 
-          a.btn_user_edit_pass(href='/Dintair/profile/resetPassword/#{user.id}', name='', id='') 
+          a.btn_user_edit_pass(href='/Osoma/profile/resetPassword/#{user.id}', name='', id='') 
             button.pass() Contraseña
 
         div.delete_account
-          a(href='/Dintair/profile/procedure/DELETE/#{user._id}/#{user.comp_name}/#{user.username}')
+          a(href='/Osoma/profile/procedure/DELETE/#{user._id}/#{user.comp_name}/#{user.username}')
             button.btn_delete_account(name='', id='btn_deletePass_1') Cerrar mi cuenta
 
 
   div.main-navegation
-    a.active(href="/Dintair") Inicio
+    a.active(href="/Osoma") Inicio
     a(href="") Buscar
     a(href="") Productos
-    a(href="/Dintair/profile/user") Perfil
+    a(href="/Osoma/profile/user") Perfil
 
 
   script(src="/javascripts/users/usersPage/previewProfile.js")

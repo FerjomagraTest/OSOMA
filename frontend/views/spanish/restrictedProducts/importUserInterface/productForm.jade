@@ -6,7 +6,7 @@ block content
 
     if messageprod.length > 0
       div(id='mess' class='mod_restrict')
-        p.messeedit(id='messeedit')<strong></strong> #{messageºprod}
+        p.messeedit(id='messeedit')<strong></strong> #{messageprod}
         div.close_x(style="width: 0%;")
           span(onclick="document.getElementById('mess').style.display='none'" class="close_mess" title="Close Modal") &times
 
@@ -16,7 +16,7 @@ block content
     h2.titleBoxStart Documento de trámites y gestiones
     
     div.box_mrg
-      form#msform(action='/Dintair/add/restricted', method='post', name='formu', enctype='multipart/form-data')
+      form#msform(action='/Osoma/add/restricted', method='post', name='formu', enctype='multipart/form-data')
         // progressbar
         ul#progressbar
           li.active.restricted

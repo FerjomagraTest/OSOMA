@@ -5,13 +5,13 @@ block content
 
   
 
-    form#formu.form-register.col-lg-4.col-lg-offset-4.col-md-6.col-md-offset-3.col-sm-6.col-sm-offset-3.col-xs-12(action='/Dintair/es/Signup', method='post', name='formu', onsubmit='return Validate()')
+    form#formu.form-register.col-lg-4.col-lg-offset-4.col-md-6.col-md-offset-3.col-sm-6.col-sm-offset-3.col-xs-12(action='/Osoma/es/Signup', method='post', name='formu', onsubmit='return Validate()')
 
       div.dintair
         a.transformD(href='/')
           img.dintair(src='/images/dintair/dintair_iso.png')
 
-        h2.text Únete a Dintair para continuar
+        h2.text Únete a Osoma para continuar
       
       if message.length > 0
         p.message<strong></strong> #{message}
@@ -40,16 +40,16 @@ block content
 
         
         p.TermsCond Al dar clic en "Continuar", está aceptando las  
-          a(href='/Dintair/termsOfUse', target='_blank') Condiciones de uso 
+          a(href='/Osoma/termsOfUse', target='_blank') Condiciones de uso 
           | y las 
-          a(href='/Dintair/privacyPolice', target='_blank') Políticas de privacidad 
-          | de Dintair.
+          a(href='/Osoma/privacyPolice', target='_blank') Políticas de privacidad 
+          | de Osoma.
       
         #btn-enviar.ui.button.submit
           input#createaccount(type='submit', value='Continuar', name='createaccount')
 
         div.signInLog
-          a(href='/Dintair/es/Signin') Iniciar sesión
+          a(href='/Osoma/es/Signin') Iniciar sesión
             
   
   script(src='/javascripts/index/general/outlines-boxes.js')

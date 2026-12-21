@@ -17,7 +17,7 @@ controller.firstPostView = (req,res) => {
     User.findById({'_id': id_usuario}).populate('_id').exec(
       function(err, usuario){
         if(err){
-          res.redirect('/Dintair/es/Signup')
+          res.redirect('/Osoma/es/Signup')
           return
         }
         res.render('views/spanish/signup/firstPostView',{
@@ -48,7 +48,7 @@ controller.updateFirstInfo = (req,res) => {
   
           
           User.updateOne({'_id': req.params.id}, data_user, (usuarios) => {
-            res.redirect('/Dintair')
+            res.redirect('/Osoma')
           })
         } else {
             console.log(err)

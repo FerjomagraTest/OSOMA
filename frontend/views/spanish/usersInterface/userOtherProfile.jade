@@ -34,7 +34,7 @@ block content
                   div.boxes_btns_opts
 
                     //- form.cajas_btn()
-                    //-   button(type="button", class="js-add-contact", data-url="/Dintair/my-contact", data-contact-id="#{newUser._id}")
+                    //-   button(type="button", class="js-add-contact", data-url="/Osoma/my-contact", data-contact-id="#{newUser._id}")
                     //-     if following
                     //-       span Dejar de interesar
                     //-     else
@@ -53,7 +53,7 @@ block content
                     //-       div(class="imgcontainer", style="width: 100%;")
                     //-         span(onclick="document.getElementById('id0mail').style.display='none'" class="close" title="Close Modal") &times
 
-                    //-     form(action='/Dintair/contact/email', method='post')
+                    //-     form(action='/Osoma/contact/email', method='post')
                     //-       div.messages
 
                     //-         p Asunto
@@ -133,7 +133,7 @@ block content
                             a(href='')
                               button() Agrega los datos de la empresa
 
-                            p Puedes agregar imágenes como el logo y portada de la empresa ingresando a tu cuenta de Dintair y editando tu perfil empresarial desde allí.
+                            p Puedes agregar imágenes como el logo y portada de la empresa ingresando a tu cuenta de Osoma y editando tu perfil empresarial desde allí.
                         else
                           div.comp_data_table
                             div.firstPart.col-lg-6.col-md-6.col-sm-6
@@ -252,7 +252,7 @@ block content
                     //-     section.g-search.dn
                     //-       input(type='text', id='search', name='search', placeholder='search...')
                     //-       input(type='button', name="locationAllEdit", value="Todos")
-                    //-       input(type='button', name="btnSaved", value="Guardar", data-url="/Dintair/update-map")
+                    //-       input(type='button', name="btnSaved", value="Guardar", data-url="/Osoma/update-map")
                     //-       section(class="content-sitem")
                     //-         each item, index in places
                     //-           article(class='js-item', data-lat='#{item.lat}', data-lng='#{item.lng}', data-title='#{item.title}', state='0')
@@ -278,11 +278,11 @@ block content
 
                       if allproducto.length
                         p.title_segment_prod_serv Mis productos
-                          //a.serv(href='/Dintair/profile/view/totalProducts/#{newUser._id}/#{newUser.comp_name}') Ver todo los Productos
+                          //a.serv(href='/Osoma/profile/view/totalProducts/#{newUser._id}/#{newUser.comp_name}') Ver todo los Productos
                         for productos_user in allproducto
                           if productos_user.deleted == false
                             div.box_for_ps
-                              a(href='/Dintair/products/user/view/#{productos_user._id}')
+                              a(href='/Osoma/products/user/view/#{productos_user._id}')
 
                                 .list_other_prod
                                   if productos_user.imgProductos
@@ -309,7 +309,7 @@ block content
                           if data_serv.deleted == false
                             if user.username == newUser.username
                               div.box_for_ps
-                                a(href='/Dintair/services/view/#{data_serv._id}')
+                                a(href='/Osoma/services/view/#{data_serv._id}')
                                   .list_other_prod
                                     if data_serv.imageServicios
                                       //img(src='#{data_serv.imageServicios}')
@@ -320,7 +320,7 @@ block content
                                     p.nameT= data_serv.name_serv
                             else
                               div.box_for_ps
-                                a(href='/Dintair/services/user/view/#{data_serv._id}')
+                                a(href='/Osoma/services/user/view/#{data_serv._id}')
                                   .list_other_prod
                                     if data_serv.imageServicios
                                       //img(src='#{data_serv.imageServicios}')

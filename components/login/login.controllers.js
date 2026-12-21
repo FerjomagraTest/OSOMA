@@ -26,7 +26,7 @@ controller.homePage = (req,res) => {
 
         PublicationRecommended.find({}).populate('creator').exec(function(err, publications){
             if(err){
-                res.redirect('/Dintair')
+                res.redirect('/Osoma')
                 return
             }
 
@@ -67,19 +67,19 @@ controller.homePage = (req,res) => {
     Products.find({creator : req.user._id}).populate('creator').exec(
         function(err, myproducts){
           if(err){
-              res.redirect('/Dintair')
+              res.redirect('/Osoma')
               return
           }
           Servicios.find({creator : req.user._id}).populate('creator').exec(
             function(err, myServices){
               if(err){
-                  res.redirect('/Dintair')
+                  res.redirect('/Osoma')
                   return
               }
   
               User.find({}, function(err, usuarios){
                 if(err){
-                    res.redirect('/Dintair')
+                    res.redirect('/Osoma')
                     return
                 }
   

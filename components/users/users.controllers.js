@@ -54,47 +54,47 @@ controller.userProfileView = (req,res) => {
     Publications.find({creator: req.user._id}).populate('creator').exec(
         function(err, publics){
         if(err){
-            res.redirect('/Dintair')
+            res.redirect('/Osoma')
             return
         }
         Ambassador.find({creator : req.user._id}).populate('creator').exec(
             function(err, ambassador){
             if(err){
-                res.redirect('/Dintair')
+                res.redirect('/Osoma')
                 return
             }
             Products.find({creator : req.user._id}).populate('creator').exec(
                 function(err, myproducts){
                 if(err){
-                    res.redirect('/Dintair/spaceS/:page/pages')
+                    res.redirect('/Osoma/spaceS/:page/pages')
                     return
                 }
                 Servicios.find({creator : req.user._id}).populate('creator').exec(
                     function(err, myServices){
                     if(err){
-                        res.redirect('/Dintair/spaceS/:page/pages')
+                        res.redirect('/Osoma/spaceS/:page/pages')
                         return
                     }
                     UserContact.find({user_contact_id : req.user._id}).populate('user_id').exec(
                         function(err, followers){
                         if(err){
-                            res.redirect('/Dintair')
+                            res.redirect('/Osoma')
                             return
                         }
                         UserContact.count({user_contact_id:req.user._id}).populate('user_contact_id').exec(
                             function(err, followers_count){
                             if(err){
-                                res.redirect('/Dintair')
+                                res.redirect('/Osoma')
                                 return
                             }
                             Sugerencias.find({}, function(err, sugerencias){
                                 if(err){
-                                res.redirect('/Dintair')
+                                res.redirect('/Osoma')
                                 return
                                 }
                                 PublicationRecommended.find({creator: req.user._id}).populate('creator').exec(function(err, publications){
                                 if(err){
-                                    res.redirect('/Dintair')
+                                    res.redirect('/Osoma')
                                     return
                                 }
 
@@ -166,38 +166,38 @@ controller.otherUserProfile = (req,res) => {
 
     User.findByIdAndUpdate(req.params.id, {$inc: {vistas:1}}, function(err, usuario){
       if(err){
-        res.redirect('/Dintair/Search')
+        res.redirect('/Osoma/Search')
         return
       }
       Products.find({creator: iduser}).populate('creator').exec(
         function(err, allproducto){
           if(err){
-            res.redirect('/Dintair/Search')
+            res.redirect('/Osoma/Search')
             return
           }
           Servicios.find({creator: iduser}).populate('creator').exec(
 
             function(err, allservices){
               if(err){
-                res.redirect('/Dintair/Search')
+                res.redirect('/Osoma/Search')
                 return
               }
               Ambassador.find({creator : iduser}).populate('creator').exec(
                 function(err, Ambuser){
                   if(err){
-                    res.redirect('/Dintair/Search')
+                    res.redirect('/Osoma/Search')
                     return
                   }
                   UserContact.find({user_contact_id : iduser}).populate('user_id').exec(
                     function(err, followers){
                       if(err){
-                        res.redirect('/Dintair')
+                        res.redirect('/Osoma')
                         return
                       }
                       UserContact.count({user_contact_id:iduser}).populate('user_contact_id').exec(
                         function(err, followers_count){
                           if(err){
-                            res.redirect('/Dintair')
+                            res.redirect('/Osoma')
                             return
                           }
 
@@ -336,7 +336,7 @@ controller.changeLogo = (req,res) => {
             function(result){
                 data_user.imageProfile = result.url
                 User.findByIdAndUpdate({'_id': req.params.id}, data_user, function(usuarios){
-                res.redirect('/Dintair/profile/user')
+                res.redirect('/Osoma/profile/user')
                 })
             }
         )
@@ -344,7 +344,7 @@ controller.changeLogo = (req,res) => {
     } else {
         
         User.findByIdAndUpdate({'_id': req.params.id}, data_user, function(usuarios){
-        res.redirect('/Dintair/profile/user')
+        res.redirect('/Osoma/profile/user')
         })  
     }
 }
@@ -364,7 +364,7 @@ controller.changeMarketLocalPicture = (req,res) => {
             function(result){
                 data_user.imageMarket = result.url
                 User.findByIdAndUpdate({'_id': req.params.id}, data_user, function(usuarios){
-                res.redirect('/Dintair/profile/user')
+                res.redirect('/Osoma/profile/user')
                 })
             }
         )
@@ -372,7 +372,7 @@ controller.changeMarketLocalPicture = (req,res) => {
     } else {
         
         User.findByIdAndUpdate({'_id': req.params.id}, data_user, function(usuarios){
-            res.redirect('/Dintair/profile/user')
+            res.redirect('/Osoma/profile/user')
         })  
     }
 }
@@ -425,7 +425,7 @@ controller.editProfilePut = (req,res) => {
                 data_user.imageProfile = result.url
                 User.findByIdAndUpdate({'_id': req.params.id}, data_user, function(usuarios){
                 req.flash('success', 'Sus datos se han editado correctamente')
-                res.redirect('/Dintair/profile/user')
+                res.redirect('/Osoma/profile/user')
                 })
             }
         )
@@ -434,7 +434,7 @@ controller.editProfilePut = (req,res) => {
         
         User.findByIdAndUpdate({'_id': req.params.id}, data_user, function(usuarios){
             req.flash('success', 'Sus datos se han editado correctamente')
-            res.redirect('/Dintair/profile/user')
+            res.redirect('/Osoma/profile/user')
         })
     }
 }
@@ -463,7 +463,7 @@ controller.passwordResetPut = (req,res) => {
     if(req.body.password === req.body.confirm){
         User.findByIdAndUpdate({'_id': req.params.id}, data_user, function(usuarios){
             req.flash('successPass', 'Ha cambiado su contraseña correctamente')
-            res.redirect('/Dintair/profile/user')
+            res.redirect('/Osoma/profile/user')
             console.log('Contraseña cambiada')
         })  
     } else {
@@ -491,7 +491,7 @@ controller.updateEmailPut = (req,res) => {
           User.findOne({'username' : req.body.username}, function(err, user){
             if(user){
               req.flash('resetMessage', 'El correo electrónico ya esta en uso')
-              return res.redirect('/Dintair/username/updating');
+              return res.redirect('/Osoma/username/updating');
             }
   
             else{
@@ -510,7 +510,7 @@ controller.updateEmailPut = (req,res) => {
                 var mailgun = require('mailgun-js')({apiKey: api_key, domain: domain});
                  
                 var data = {
-                  from: 'Dintair <notifications@dintair.com>',
+                  from: 'Osoma <notifications@dintair.com>',
                   to: data_user.username,
                   subject: 'Cambio de correo electrónico',
                   //text: suggests.comp_name+' te ha enviado una sugerencia.',
@@ -519,10 +519,10 @@ controller.updateEmailPut = (req,res) => {
   
                           '<div style="text-align: center; width: 100%; margin: 0 auto; max-width: 600px; background-color: hsl(0, 0%, 98%); padding: 15px; border-bottom: 1px solid #e6e6e6;">'+
                             
-                            '<img src="https://res.cloudinary.com/drdmb9g49/image/upload/v1539535844/Dintair%20images/dintair_isoName.png", style="width: 200px;">'+
+                            '<img src="https://res.cloudinary.com/drdmb9g49/image/upload/v1539535844/Osoma%20images/dintair_isoName.png", style="width: 200px;">'+
   
                             '<p style="text-align: left; font-size: 16px; padding-top: 5px; padding-bottom: 2px; color: #404040"> Hola, </p>'+
-                            '<p style="text-align: left; font-size: 16px; padding-top: 0px; padding-bottom: 2px; color: #404040">Ha cambiado su correo electrónico exitosamente. Desde ahora podrá ingresar a su cuenta de Dintair con: '+ 
+                            '<p style="text-align: left; font-size: 16px; padding-top: 0px; padding-bottom: 2px; color: #404040">Ha cambiado su correo electrónico exitosamente. Desde ahora podrá ingresar a su cuenta de Osoma con: '+ 
                               '<strong style="color: #33adff; font-size: 16px;">'+data_user.username+'</strong>'+ 
                             '.</p>'+
   
@@ -531,7 +531,7 @@ controller.updateEmailPut = (req,res) => {
   
                               '<h4 style="margin: 0 0 0px; text-align: left; color: #737373; letter-spacing: 0.2px; padding-top: 0px"> Muchas gracias, </h4>'+
   
-                              '<h4 style="margin: 0 0 0px; text-align: left; color: #737373; letter-spacing: 0.2px; padding-top: 10px;">El equipo de Dintair</h4>'+
+                              '<h4 style="margin: 0 0 0px; text-align: left; color: #737373; letter-spacing: 0.2px; padding-top: 10px;">El equipo de Osoma</h4>'+
   
                             '</div>'+
                            
@@ -540,20 +540,20 @@ controller.updateEmailPut = (req,res) => {
   
                               '<ul style="margin: 0 0 0px;">'+
                                 '<li class="inline" style="margin: 0 0 0px; padding-right: 5px; list-style: none; display: inline-block;">'+
-                                  '<a class="terms" href="https://www.dintair.com/Dintair/privacyPolice">'+
+                                  '<a class="terms" href="https://www.dintair.com/Osoma/privacyPolice">'+
                                     '<p style="margin: 0 0 0px; color: #1a75ff;">Política de privacidad</p>'+
                                   '</a>'+
                                 '</li>'+
   
                                 '<li class="inline" style="margin: 0 0 0px; padding-left: 5px; list-style: none; display: inline-block;">'+
-                                  '<a class="terms" href="https://www.dintair.com/Dintair/termsOfUse">'+
+                                  '<a class="terms" href="https://www.dintair.com/Osoma/termsOfUse">'+
                                     '<p style="margin: 0 0 0px; color: #1a75ff;">Condiciones de uso</p>'+
                                   '</a>'+
                                 '</li>'+
                               '</ul>'+
                             '</div>'+
   
-                            '<h4 style="color: #737373; font-size: 12px; letter-spacing: 0.2px;"> © Copyright 2018, Dintair all rights reserved </h4>'+
+                            '<h4 style="color: #737373; font-size: 12px; letter-spacing: 0.2px;"> © Copyright 2018, Osoma all rights reserved </h4>'+
                           '</div>'+
   
                           '<div style="margin: 0 auto; text-align: center;">'+
@@ -573,7 +573,7 @@ controller.updateEmailPut = (req,res) => {
                 //Fin d epara mailgun
   
                 req.flash('successUsername', 'Ha establecido su nuevo correo electrónico exitosamente.')
-                res.redirect('/Dintair/profile/user')
+                res.redirect('/Osoma/profile/user')
               })
             }
           })
@@ -631,7 +631,7 @@ controller.deleteAccountDeleteMethod = (req, res) => {
     //EDITAR SIN IMAGEN Y CON IMAGE
 
     User.findByIdAndUpdate({'_id': req.params.id}, data_user, function(usuarios){
-        res.redirect('/Dintair/endAccount')
+        res.redirect('/Osoma/endAccount')
     })
 }
 
@@ -641,7 +641,7 @@ controller.byeByeDintair = (err,res) => {
 
 controller.endAccount = (req,res) => {
     req.logout();
-    res.redirect('/Dintair/see/you/later/dintair')
+    res.redirect('/Osoma/see/you/later/dintair')
 }
 
 module.exports = controller;

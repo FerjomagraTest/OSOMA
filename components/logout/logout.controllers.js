@@ -2,7 +2,7 @@ const controller = {}
 
 controller.logout = (req,res) => {
     req.logout();
-    res.redirect('/Dintair/es/Signin')
+    res.redirect('/Osoma/es/Signin')
 }
 
 module.exports = controller;

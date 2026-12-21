@@ -145,7 +145,7 @@ module.exports = function(passport){
 				var mailgun = require('mailgun-js')({apiKey: api_key, domain: domain});
 			    
 			    var data = {
-			      from: 'Dintair <Noreply@dintair.com>',
+			      from: 'Osoma <Noreply@dintair.com>',
 			      to: newUser.username,
 			      subject: 'Correo electrónico de confirmación',
 			      //text: 'Bienvenido a Ev+erest',
@@ -166,7 +166,7 @@ module.exports = function(passport){
 
 			                    	'<h3 style="font-size: 15px; color: #737373; text-align: left; letter-spacing: 0.2px; margin: 0 0 0px; margin-bottom: 20px;"> Nos es grato darle la bienvenida a esta familia. De clic en "Ingresar a mi cuenta" para que finalice con su registro y empiece a utilizar nuestros servicios.</h3>'+
 
-			                    	'<a href="https://www.dintair.com/Dintair/es/Signin">'+
+			                    	'<a href="https://www.dintair.com/Osoma/es/Signin">'+
 			                    		'<button style="width: 250px; padding:5px; background: #1a75ff; border-radius: 4px; color: white; border: 1px solid #1a75ff; outline:none;">Ingresar a mi cuenta</button>'+
 			                    	'</a>'+
 
@@ -184,20 +184,20 @@ module.exports = function(passport){
 
 			         				'<ul style="margin: 0 0 0px;">'+
 			         					'<li class="inline" style="margin: 0 0 0px; padding-right: 5px; list-style: none; display: inline-block;">'+
-					         				'<a class="terms" href="https://www.dintair.com/Dintair/privacyPolice">'+
+					         				'<a class="terms" href="https://www.dintair.com/Osoma/privacyPolice">'+
 					         					'<p style="margin: 0 0 0px; color: #1a75ff;">Política de privacidad</p>'+
 					         				'</a>'+
 					         			'</li>'+
 
 					         			'<li class="inline" style="margin: 0 0 0px; padding-left: 5px; list-style: none; display: inline-block;">'+
-					         				'<a class="terms" href="https://www.dintair.com/Dintair/termsOfUse">'+
+					         				'<a class="terms" href="https://www.dintair.com/Osoma/termsOfUse">'+
 					         					'<p style="margin: 0 0 0px; color: #1a75ff;">Condiciones de uso</p>'+
 					         				'</a>'+
 					         			'</li>'+
 					         		'</ul>'+
 			         			'</div>'+
 
-			         			'<h4 style="color: #737373; font-size: 12px; letter-spacing: 0.2px;"> © Copyright 2018, Dintair all rights reserved </h4>'+
+			         			'<h4 style="color: #737373; font-size: 12px; letter-spacing: 0.2px;"> © Copyright 2018, Osoma all rights reserved </h4>'+
 			         			'<h4 style="color: #737373; font-size: 10px; letter-spacing: 0.2px;"> Av. El Derby 575, Santiago de Surco, Lima, Perú </h4>'+
 
 			                '</div>'+

@@ -22,7 +22,7 @@ controller.passwordResetPost = (req,res) => {
       User.findOne({username : req.body.username}, function(err, user){
         if(!user){
           req.flash('resetMessage', 'Email incorrecto')
-          return res.redirect('/Dintair/passwordReset/new');
+          return res.redirect('/Osoma/passwordReset/new');
         }
         user.resetPasswordToken = token;
         user.resetPasswordExpires = Date.now() + 3600000;
@@ -40,24 +40,24 @@ controller.passwordResetPost = (req,res) => {
       var mailgun = require('mailgun-js')({apiKey: api_key, domain: domain});
        
       var data = {
-        from: 'Dintair <Noreply@dintair.com>',
+        from: 'Osoma <Noreply@dintair.com>',
         to: req.body.username,
         subject: 'Restauración de contraseña',
         //text: 'Bienvenido a Everest',
         //html: 'Bienvenido a Everest '+ newUser.comp_name
         //html: fs.readFileSync('src/views/espanol/foremails/pass_reset.html', 'utf-8')
-        // '<a href="https://' + req.headers.host + '/Dintair/passwordReset/new/procedure/' + token + '\n\n">'+
+        // '<a href="https://' + req.headers.host + '/Osoma/passwordReset/new/procedure/' + token + '\n\n">'+
         //   '<button style="width: 250px; padding:5px; background: #1a75ff; border-radius: 4px; color: white; border: 1px solid #1a75ff; outline: none;"> Restaurar mi contraseña </button>'+
         // '</a>'+
 
-        // '<a href="https://www.dintair.com/Dintair/passwordReset/new/procedure/' + token + '\n\n">'+
+        // '<a href="https://www.dintair.com/Osoma/passwordReset/new/procedure/' + token + '\n\n">'+
         //   '<button style="width: 250px; padding:5px; background: #1a75ff; border-radius: 4px; color: white; border: 1px solid #1a75ff; outline: none;"> Restaurar mi contraseña </button>'+
         // '</a>'+
         
         html: '<body style="margin: 0px; padding: 0px; background: hsl(0, 0%, 99%); padding: 0px; text-align: center;"">'+
                 '<div style="text-align: center; width: 100%; margin: 0 auto; max-width: 600px; background: white; padding: 5px; border-bottom: 1px solid #e6e6e6;">'+
                   '<div style="text-align: center; margin-top: 10px; margin-bottom: 10px; margin: 0 auto;">'+
-                    '<img style="width: 65px;" src="https://res.cloudinary.com/drdmb9g49/image/upload/v1539535590/Dintair%20images/dintair_iso.png">'+
+                    '<img style="width: 65px;" src="https://res.cloudinary.com/drdmb9g49/image/upload/v1539535590/Osoma%20images/dintair_iso.png">'+
                   '</div>'+
 
                   '<div style="padding-left: 5px; padding-right: 5px; padding-bottom: 10px; margin-top: 20px; border-bottom: 1px solid #e6e6e6;">'+
@@ -66,7 +66,7 @@ controller.passwordResetPost = (req,res) => {
 
                     '<p style="font-size: 15px; color: #737373; text-align: left; letter-spacing: 0.2px; margin: 0 0 0px; margin-bottom: 20px;">Continue con el proceso dando clic en "Restaurar mi contraseña".</p>'+
 
-                    '<a href="http://' + req.headers.host + '/Dintair/passwordReset/new/procedure/' + token + '\n\n">'+
+                    '<a href="http://' + req.headers.host + '/Osoma/passwordReset/new/procedure/' + token + '\n\n">'+
                      '<button style="width: 250px; padding:5px; background: #1a75ff; border-radius: 4px; color: white; border: 1px solid #1a75ff; outline: none;"> Restaurar mi contraseña </button>'+
                    '</a>'+
                   
@@ -77,7 +77,7 @@ controller.passwordResetPost = (req,res) => {
 
                     '<h4 style="margin: 0 0 0px; text-align: left; color: #737373; letter-spacing: 0.2px; padding-top: 0px"> Muchas gracias, </h4>'+
 
-                    '<h4 style="margin: 0 0 0px; text-align: left; color: #737373; letter-spacing: 0.2px; padding-top: 10px;"> El equipo de Dintair </h4>'+
+                    '<h4 style="margin: 0 0 0px; text-align: left; color: #737373; letter-spacing: 0.2px; padding-top: 10px;"> El equipo de Osoma </h4>'+
 
                   '</div>'+
 
@@ -86,20 +86,20 @@ controller.passwordResetPost = (req,res) => {
 
                     '<ul style="margin: 0 0 0px;">'+
                       '<li class="inline" style="margin: 0 0 0px; padding-right: 5px; list-style: none; display: inline-block;">'+
-                        '<a class="terms" href="https://www.dintair.com/Dintair/privacyPolice">'+
+                        '<a class="terms" href="https://www.dintair.com/Osoma/privacyPolice">'+
                           '<p style="margin: 0 0 0px; color: #1a75ff;">Política de privacidad</p>'+
                         '</a>'+
                       '</li>'+
 
                       '<li class="inline" style="margin: 0 0 0px; padding-left: 5px; list-style: none; display: inline-block;">'+
-                        '<a class="terms" href="https://www.dintair.com/Dintair/termsOfUse">'+
+                        '<a class="terms" href="https://www.dintair.com/Osoma/termsOfUse">'+
                           '<p style="margin: 0 0 0px; color: #1a75ff;">Condiciones de uso</p>'+
                         '</a>'+
                       '</li>'+
                     '</ul>'+
                   '</div>'+
 
-                  '<h4 style="color: #737373; font-size: 12px; letter-spacing: 0.2px;"> © Copyright 2018, Dintair all rights reserved </h4>'+
+                  '<h4 style="color: #737373; font-size: 12px; letter-spacing: 0.2px;"> © Copyright 2018, Osoma all rights reserved </h4>'+
                 '</div>'+
                 '<div style="margin: 0 auto; text-align: center;">'+
                   '<h4 style="color: #737373; font-size: 10px; letter-spacing: 0.2px;"> Este mensaje se envió a '+
@@ -128,7 +128,7 @@ controller.passwordResetPost = (req,res) => {
 
   ], function(err){
     if(err) return next(err)
-      res.redirect('/Dintair/passwordReset')
+      res.redirect('/Osoma/passwordReset')
   })
 }
 
@@ -142,7 +142,7 @@ controller.passwordResetToken = (req,res) => {
   User.findOne({resetPasswordToken : req.params.token, resetPasswordExpires : {$gt: Date.now()}}, function(err, user){
     if(!user){
       req.flash('error', 'La contraseña es invalida o ha expirado')
-      return res.redirect('/Dintair/passwordReset/new')
+      return res.redirect('/Osoma/passwordReset/new')
     }
     res.render('views/spanish/login/passwordReset/passwordResetCheck', {
       token: req.params.token,
@@ -184,7 +184,7 @@ controller.passwordResetTokenPut = (req,res) => {
       var mailgun = require('mailgun-js')({apiKey: api_key, domain: domain});
        
       var data = {
-        from: 'Dintair <Noreply@dintair.com>',
+        from: 'Osoma <Noreply@dintair.com>',
         to: user.username,
         subject: 'Restauración de contraseña',
         //text: 'Bienvenido a Everest',
@@ -193,7 +193,7 @@ controller.passwordResetTokenPut = (req,res) => {
         html: '<body style="margin: 0px; padding: 0px; background: hsl(0, 0%, 99%); padding: 0px; text-align: center;"">'+
                 '<div style="text-align: center; width: 100%; margin: 0 auto; max-width: 600px; background: white; padding: 5px; border-bottom: 1px solid #e6e6e6;">'+
                   '<div style="text-align: center; margin-top: 10px; margin-bottom: 10px; margin: 0 auto;">'+
-                    '<img style="width: 65px;" src="https://res.cloudinary.com/drdmb9g49/image/upload/v1539535590/Dintair%20images/dintair_iso.png">'+
+                    '<img style="width: 65px;" src="https://res.cloudinary.com/drdmb9g49/image/upload/v1539535590/Osoma%20images/dintair_iso.png">'+
                   '</div>'+
 
                   '<div style="padding-left: 5px; padding-right: 5px; padding-bottom: 10px; margin-top: 20px; border-bottom: 1px solid #e6e6e6;">'+
@@ -207,13 +207,13 @@ controller.passwordResetTokenPut = (req,res) => {
 
                     '<h4 style="margin: 0 0 0px; text-align: left; color: #737373; letter-spacing: 0.2px; padding-top: 0px"> Muchas gracias, </h4>'+
 
-                    '<h4 style="margin: 0 0 0px; text-align: left; color: #737373; letter-spacing: 0.2px; padding-top: 10px;"> El equipo de Dintair</h4>'+
+                    '<h4 style="margin: 0 0 0px; text-align: left; color: #737373; letter-spacing: 0.2px; padding-top: 10px;"> El equipo de Osoma</h4>'+
 
                   '</div>'+
 
 
 
-                  '<h4 style="color: #737373; font-size: 12px; letter-spacing: 0.2px;"> © Copyright 2018, Dintair all rights reserved </h4>'+
+                  '<h4 style="color: #737373; font-size: 12px; letter-spacing: 0.2px;"> © Copyright 2018, Osoma all rights reserved </h4>'+
 
                   
                 '</div>'+
@@ -236,8 +236,8 @@ controller.passwordResetTokenPut = (req,res) => {
       return done(null, false, req.flash('ConfirmMessage', '¡Este es el último paso! Por favor, ingrese nuevamente su contraseña.'))
     }
   ], function(err) {
-    res.redirect('/Dintair/profile/resetPassword/:id');
-    // res.redirect('/Dintair/es/Signin')
+    res.redirect('/Osoma/profile/resetPassword/:id');
+    // res.redirect('/Osoma/es/Signin')
     
     
   });

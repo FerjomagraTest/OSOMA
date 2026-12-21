@@ -13,7 +13,7 @@ block content
           div.markets_place_3(style='background-image: url("/images/back_chat.PNG");')
             div.box_to_mplace()
               h3 Agregar trámites y gestiones
-              a(href="/Dintair/imports/addProduct")
+              a(href="/Osoma/imports/addProduct")
                 button() Agregar
         
           div.moreinfo
@@ -21,13 +21,13 @@ block content
               ul
                 li © 2026 OSOMA.
                 li
-                  a(href="/Dintair/import/restricted", target="_blank") Productos restringidos
+                  a(href="/Osoma/import/restricted", target="_blank") Productos restringidos
                 li
-                  a(href='/Dintair/termsOfUse', target='_blank') Condiciones de uso
+                  a(href='/Osoma/termsOfUse', target='_blank') Condiciones de uso
                 li
-                  a(href='/Dintair/privacyPolice', target='_blank') Política de privacidad
+                  a(href='/Osoma/privacyPolice', target='_blank') Política de privacidad
                 li
-                  a(href='/Dintair/contact/us') Contáctanos
+                  a(href='/Osoma/contact/us') Contáctanos
 
 
 
@@ -41,14 +41,14 @@ block content
                   div.box_to_mplace()
                     h3 Mis trámites
               div.markets_place_2(style='background-image: url("/images/defaultimages/image1.jpeg");')
-                a(href='/Dintair/recommendations/board')
+                a(href='/Osoma/recommendations/board')
                   div.box_to_mplace()
                     h3 Recomendaciones de posibles clientes
 
           nav.content-menu-publication
             //if user.username == "aromadejaen@gmail.com"
               div.markets_place_3_add_product(style='background-image: url("/images/defaultimages/test.jpg");')
-                a(href='/Dintair/system/ajaen')
+                a(href='/Osoma/system/ajaen')
                   div.box_to_mplace()
                     h3 Sistema para Aroma de Jaén
 
@@ -59,15 +59,15 @@ block content
             //-   div.markets_place_3_add_product(style='background-image: url("/images/back_chat.PNG");')
             //-     div.box_to_mplace()
             //-       h3 Agregar un producto restringido
-            //-       a(href="/Dintair/restricted")
+            //-       a(href="/Osoma/restricted")
             //-         button() Agregar
             ul
-              a(href="/Dintair", class="") 
+              a(href="/Osoma", class="") 
                 li.active Recomendados
               
-              //- //a(href="/Dintair/publication-post", class="") 
+              //- //a(href="/Osoma/publication-post", class="") 
               //-   li Contactos
-          div.boxCreatePublication.js-content-post(data-url-like="/Dintair/publication-like")
+          div.boxCreatePublication.js-content-post(data-url-like="/Osoma/publication-like")
 
             if publications.length
               for publication in publications
@@ -77,9 +77,9 @@ block content
                     div.boxeachpublication(data-id="#{publication._id}")
                       div.header
                         div.imgandname
-                          a(href='/Dintair/#{publication.creator.id}')
+                          a(href='/Osoma/#{publication.creator.id}')
                             div.profileimg(style='background-image: url("#{publication.creator.imageProfile}")')
-                          a(href='/Dintair/#{publication.creator.id}')
+                          a(href='/Osoma/#{publication.creator.id}')
                             p= publication.creator.comp_name
 
                         if publication.urldintair || publication.urlfacebook || publication.urlinstagram || publication.urllinkedin
@@ -88,7 +88,7 @@ block content
                             ul(class='dropdown-menu')
                               if publication.urldintair
                                 li
-                                  a(href='/Dintair/'+'#{publication.creator._id}')
+                                  a(href='/Osoma/'+'#{publication.creator._id}')
                                     img(src='/images/users/postPublications/dintair.png')
                               if publication.urlfacebook
                                 li
@@ -179,7 +179,7 @@ block content
           div.boxProducts
             
             if myproducts.length || myServices.length
-              a(href='/Dintair/kindProduct')
+              a(href='/Osoma/kindProduct')
                 button() Ver mis productos
               if myproducts.length
                 
@@ -187,7 +187,7 @@ block content
                 for productos_user in myproducts
                   if productos_user.deleted == false
                     div.boxForPS
-                      a(href='/Dintair/products/view/#{productos_user._id}')
+                      a(href='/Osoma/products/view/#{productos_user._id}')
                         .list_other_prod
                           if productos_user.imgProductos
                             //img(src='#{productos_user.imgProductos}')
@@ -202,7 +202,7 @@ block content
                 for data_serv in myServices
                   if data_serv.deleted == false
                     div.boxForPS
-                      a(href='/Dintair/services/view/#{data_serv._id}')
+                      a(href='/Osoma/services/view/#{data_serv._id}')
                         .list_other_prod
                           if data_serv.imageServicios
                             //img(src='#{data_serv.imageServicios}')
@@ -218,9 +218,9 @@ block content
                   p No haz agregado ningún producto o servicio
     
                 div.btns
-                  a(href='/Dintair/products/add/Product')
+                  a(href='/Osoma/products/add/Product')
                     button() Producto
-                  a(href='/Dintair/services/add/Service')
+                  a(href='/Osoma/services/add/Service')
                     button() Servicio
 
 

@@ -144,7 +144,7 @@ controller.productFormPost = (req,res) => {
                      result = {
                          state : 1,
                          msg : 'ok',
-                         data: {url: '/Dintair/imports/addProduct'}
+                         data: {url: '/Osoma/imports/addProduct'}
                      };
                  } else {
                      result = {state : 0, msg : 'No se registrar los cambios'};
@@ -186,7 +186,7 @@ controller.productFormPost = (req,res) => {
               result = {
                   state : 1,
                   msg : 'ok',
-                  data: {url: '/Dintair/imports/addProduct'}
+                  data: {url: '/Osoma/imports/addProduct'}
               };
           } else {
               result = {state : 0, msg : 'No se pudieron registrar los cambios, inténtelo más tarde'};
@@ -289,7 +289,7 @@ controller.editRestrictedProductPut = (req,res) => {
         result = {
           state : 1,
           msg : 'ok datos',
-          data: {url: '/Dintair'}
+          data: {url: '/Osoma'}
         };
       })
 
@@ -301,7 +301,7 @@ controller.editRestrictedProductPut = (req,res) => {
                 result = {
                     state : 1,
                     msg : 'ok',
-                    data: {url: '/Dintair/myrecords'}
+                    data: {url: '/Osoma/myrecords'}
                 };
             } else {
                 result = {state : 0, msg : 'No se registraron los cambios'};
@@ -342,7 +342,7 @@ controller.editRestrictedProductPut = (req,res) => {
             result = {
                 state : 1,
                 msg : 'ok',
-                data: {url: '/Dintair/myrecords'}
+                data: {url: '/Osoma/myrecords'}
             };
           } else {
               result = {state : 0, msg : 'No se pudo modificar los cambios, intentelo mas tarde'};

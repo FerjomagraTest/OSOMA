@@ -16,7 +16,7 @@ controller.osomaUsersView = (req,res) =>{
     OsomaUser.find({creator : req.user._id}).populate('creator').exec(
         function(err, myOsomaUsers){
             if(err){
-                res.redirect('/Dintair')
+                res.redirect('/Osoma')
                 return
             }
             res.render('views/spanish/services/principalPage', {
@@ -91,7 +91,7 @@ controller.createOsomaUserPost = (req,res) => {
                     result = {
                         state : 1,
                         msg : 'ok',
-                        data: {url: '/Dintair/kindProduct'}
+                        data: {url: '/Osoma/kindProduct'}
                     };
                 } else {
                     result = {state : 0, msg : 'No se registrar los cambios'};
@@ -133,7 +133,7 @@ controller.createOsomaUserPost = (req,res) => {
                 result = {
                     state : 1,
                     msg : 'ok',
-                    data: {url: '/Dintair/kindProduct'}
+                    data: {url: '/Osoma/kindProduct'}
                 };
             } else {
                 result = {state : 0, msg : 'No se pudo registrar los cambios, intentelo mas tarde'};
@@ -150,7 +150,7 @@ controller.osomaUserDetail = (req,res) => {
 
     OsomaUser.findById({'_id': id_osomaUser}, function(err, osoma_user){
         if(err){
-            res.redirect('/Dintair/messages')
+            res.redirect('/Osoma/messages')
             return
         }
 
@@ -167,7 +167,7 @@ controller.osomaUploadFilesView = (req,res) => {
 
     OsomaUser.findById({'_id': id_osomaUser}, function(err, osoma_user){
         if(err){
-            res.redirect('/Dintair/messages')
+            res.redirect('/Osoma/messages')
             return
         }
 
@@ -236,7 +236,7 @@ controller.osomaUploadFilesCreate = (req,res) => {
                     result = {
                         state : 1,
                         msg : 'ok',
-                        data: {url: '/Dintair/kindProduct'}
+                        data: {url: '/Osoma/kindProduct'}
                     };
                 } else {
                     result = {state : 0, msg : 'No se registrar los cambios'};
@@ -278,7 +278,7 @@ controller.osomaUploadFilesCreate = (req,res) => {
                 result = {
                     state : 1,
                     msg : 'ok',
-                    data: {url: '/Dintair/kindProduct'}
+                    data: {url: '/Osoma/kindProduct'}
                 };
             } else {
                 result = {state : 0, msg : 'No se pudo registrar los cambios, intentelo mas tarde'};
@@ -364,7 +364,7 @@ controller.createServicePost = (req,res) => {
                     result = {
                         state : 1,
                         msg : 'ok',
-                        data: {url: '/Dintair/kindProduct'}
+                        data: {url: '/Osoma/kindProduct'}
                     };
                 } else {
                     result = {state : 0, msg : 'No se registrar los cambios'};
@@ -406,7 +406,7 @@ controller.createServicePost = (req,res) => {
                 result = {
                     state : 1,
                     msg : 'ok',
-                    data: {url: '/Dintair/kindProduct'}
+                    data: {url: '/Osoma/kindProduct'}
                 };
             } else {
                 result = {state : 0, msg : 'No se pudo registrar los cambios, intentelo mas tarde'};
@@ -423,7 +423,7 @@ controller.serviceViewDetail = (req,res) => {
 
     Servicios.findById({'_id': id_services}, function(err, servicios){
         if(err){
-            res.redirect('/Dintair/messages')
+            res.redirect('/Osoma/messages')
             return
         }
 
@@ -488,7 +488,7 @@ controller.editServicePut = (req,res) => {
             result = {
                 state : 1,
                 msg : 'ok datos',
-                data: {url: '/Dintair/kindProduct'}
+                data: {url: '/Osoma/kindProduct'}
             };
         })
 
@@ -502,7 +502,7 @@ controller.editServicePut = (req,res) => {
                     result = {
                         state : 1,
                         msg : 'ok',
-                        data: {url: '/Dintair/kindProduct'}
+                        data: {url: '/Osoma/kindProduct'}
                     };
                 } else {
                     result = {state : 0, msg : 'No se registrar los cambios'};
@@ -547,7 +547,7 @@ controller.editServicePut = (req,res) => {
                 result = {
                     state : 1,
                     msg : 'ok',
-                    data: {url: '/Dintair/kindProduct'}
+                    data: {url: '/Osoma/kindProduct'}
                 };
             } else {
                 result = {state : 0, msg : 'No se pudo modificar los cambios, intentelo mas tarde'};
@@ -599,23 +599,23 @@ controller.deleteServicePut = (req,res) => {
     Servicios.findByIdAndUpdate({'_id': id_services}, data_servicios, function(err){
         if(!err){
             console.log('después de update' + data_servicios)
-            res.redirect('/Dintair/kindProduct')
+            res.redirect('/Osoma/kindProduct')
             return
         } else {
             console.log('después de update' + data_servicios)
             console.log(err)
-            res.redirect('/Dintair/kindProduct')
+            res.redirect('/Osoma/kindProduct')
         }
     })
 }
 
-//   app.get('/Dintair/services/user/view/:id', isLoggedIn, (req,res)=>{
+//   app.get('/Osoma/services/user/view/:id', isLoggedIn, (req,res)=>{
 //     var id_services = req.params.id
 
 //     Servicios.findByIdAndUpdate(req.params.id, {$inc: {vistas: 1}}, function(err, servicios){
       
 //       if(err){
-//         res.redirect('/Dintair/messages')
+//         res.redirect('/Osoma/messages')
 //         return
 //       }
 //       var files = '';

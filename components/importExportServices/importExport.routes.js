@@ -1,21 +1,21 @@
 const router = require('express').Router()
 const importExportController = require('./importExport.controllers')
 
-router.post('/Dintair/restricted/search', importExportController.productListIndex)
+router.post('/Osoma/restricted/search', importExportController.productListIndex)
 
-router.get('/Dintair/product/:id', importExportController.productListId)
+router.get('/Osoma/product/:id', importExportController.productListId)
 
-router.get('/Dintair/imports/addProduct', isLoggedIn, importExportController.productForm)
+router.get('/Osoma/imports/addProduct', isLoggedIn, importExportController.productForm)
 
-router.post('/Dintair/add/restricted', isLoggedIn, importExportController.productFormPost)
+router.post('/Osoma/add/restricted', isLoggedIn, importExportController.productFormPost)
 
-router.get('/Dintair/myrecords', isLoggedIn, importExportController.restrictedProductsList)
+router.get('/Osoma/myrecords', isLoggedIn, importExportController.restrictedProductsList)
 
-router.post('/Dintair/aeropost/search/users', isLoggedIn, importExportController.searchRestrictedProduct)
+router.post('/Osoma/aeropost/search/users', isLoggedIn, importExportController.searchRestrictedProduct)
 
-router.get('/Dintair/restricted/:id', isLoggedIn, importExportController.viewRestrictedProduct)
+router.get('/Osoma/restricted/:id', isLoggedIn, importExportController.viewRestrictedProduct)
 
-router.post('/Dintair/restricted/put/:id', isLoggedIn, importExportController.editRestrictedProductPut)
+router.post('/Osoma/restricted/put/:id', isLoggedIn, importExportController.editRestrictedProductPut)
 
 router.get('/Osoma/midocumento/:id', isLoggedIn, importExportController.viewDocument)
 
@@ -25,7 +25,7 @@ function isLoggedIn(req,res,next){
     if (req.isAuthenticated()){
       return next()
     } 
-    return res.redirect('/Dintair/es/Signin')
+    return res.redirect('/Osoma/es/Signin')
 }
 
 module.exports = router;
